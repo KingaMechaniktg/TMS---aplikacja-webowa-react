@@ -109,3 +109,43 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+.menu {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin:auto;
+}
+.menu a {
+    text-align: center;
+  }
+
+@media (max-width: 400px) {
+  .menu {
+    flex-direction: column;
+  }
+
+  
+}
+
+.menu-linki {
+  display: flex;
+  gap: 6px;
+}
+
+@media (max-width: 400px) {
+  .menu-linki {
+    display: none;
+    flex-direction: column;
+  }
+
+  .menu-linki.otwarte {
+    display: flex;
+  }
+   
+  nav{
+    height: 30vh;
+  }
+  main{
+    height: 30vh;
+  }
+}

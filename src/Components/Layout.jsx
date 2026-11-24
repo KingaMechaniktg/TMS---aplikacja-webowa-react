@@ -1,0 +1,17 @@
+import { Outlet } from "react-router";
+import Header from "./Header";
+import Footer from "./Footer";
+import { useState } from "react";
+import Menu from "./Menu";
+
+function Layout(){
+    const [wybraneUbrania, setWybraneUbrania] = useState([])
+    return (<>
+    <header style={{height: "13vh", width: "100%"}}><Header/></header>
+    <nav style={{height: "7vh", width: "100%"}}><Menu/></nav>
+    <main style={{height: "70vh", width: "100%"}}><Outlet context={{wybraneUbrania, setWybraneUbrania}}/></main>
+    <footer style={{height: "5vh", width: "100%"}}><Footer/></footer>
+    
+    </>)
+}
+export default Layout;
