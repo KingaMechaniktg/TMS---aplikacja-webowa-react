@@ -9,7 +9,7 @@ function Layout(){
     return (<>
     <header style={{height: "13vh", width: "100%"}}><Header/></header>
     <nav style={{height: "7vh", width: "100%"}}><Menu/></nav>
-    <main style={{height: "70vh", width: "100%"}}><Outlet context={{wybraneUbrania, setWybraneUbrania}}/></main>
+    <main style={{height: "70vh", width: "100%", marginBottom: "3vh"}}><Outlet context={{wybraneUbrania, setWybraneUbrania}}/></main>
     <footer style={{height: "5vh", width: "100%"}}><Footer/></footer>
     
     </>)

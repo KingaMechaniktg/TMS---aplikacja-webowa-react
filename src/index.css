@@ -132,14 +132,23 @@ code {
   gap: 6px;
 }
 
+.male_menu{
+  display: none;
+}
+
+.duze_menu{
+  display: block;
+}
 @media (max-width: 400px) {
-  .menu-linki {
-    display: none;
-    flex-direction: column;
+  .male_menu {
+    display:block;
   }
 
-  .menu-linki.otwarte {
-    display: flex;
+  .duze_menu {
+    display:none;
+  }
+  .menu{
+    height: 30vh;
   }
    
   nav{
@@ -148,4 +157,7 @@ code {
   main{
     height: 30vh;
   }
+}
+@media (max-width: 450px){
+
 }

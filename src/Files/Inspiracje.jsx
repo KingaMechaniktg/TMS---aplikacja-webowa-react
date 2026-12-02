@@ -4,18 +4,14 @@ function Inspiracje(){
     const[zdjecia, setZdjecia] = useState([])
     const [uluInspiracje, setUluInspiracje] = useState(JSON.parse(localStorage.getItem('ulubioneInspiracje')) || [])
     useEffect(() => {
-        fetch("/api/unsplash/search/photos?query=outfit%20inspiration%20women%20classic%20europe&per_page=10").then(odpowiedz => odpowiedz.json()).then(dane => {
+        fetch("/api/unsplash/search/photos?query=outfit%20inspiration%20women%20classic%20europe&per_page=30&orientation=portrait").then(odpowiedz => odpowiedz.json()).then(dane => {
             setZdjecia(dane.results)
-        }).catch(error => {
-            console.log("Błąd:", error);
         });
     },[])
     function dodajDoUlubionych(zdjecie) {
-        if (!ulubione.some(element => element.id === zdjecie.id)) {
+        if (!uluInspiracje.some(element => element.id === zdjecie.id)) {
             const nowaLista = [...uluInspiracje, zdjecie];
-
-            setUlubione(nowaLista);
-
+            setUluInspiracje(nowaLista);
             localStorage.setItem(
                 "ulubioneInspiracje",
                 JSON.stringify(nowaLista)
@@ -24,8 +20,8 @@ function Inspiracje(){
     }
     return(<div style={{overflowY: "auto", height: "70vh", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "20px", padding: "20px", alignContent: "start"}}>
         {zdjecia.map(zdj =>(
-            <div  key={zdj.id} style={{height: "34vh", display: "flex", flexWrap: "wrap", flexDirection: "column", margin: "10px", padding: "10px", border: "2px solid navy", borderRadius: "10px"}}>
-                <img src={zdj.urls.small}alt={zdj.alt_description} style={{maxHeight:"28vh", borderRadius: "10px"}}/>
+            <div  key={zdj.id} style={{height: "34vh", display: "flex", flexWrap: "wrap", flexDirection: "column", margin: "10px", padding: "10px", border: "2px solid navy", borderRadius: "10px", overflow: "hidden", flexWrap: "nowrap"}}>
+                <img src={zdj.urls.small}alt={zdj.alt_description} style={{maxHeight:"28vh", borderRadius: "10px", width: "100%", objectFit: "cover", borderRadius: "10px"}}/>
                 <button onClick={() => dodajDoUlubionych(zdj)} style={{height: "5vh", fontSize: "biger", marginTop: "1vh", borderRadius: "10px"}}>
                     {uluInspiracje.some(element => element.id === zdj.id) ? "♥ Zapisano" : "♡ Dodaj do ulubionych"}
                 </button>

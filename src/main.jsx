@@ -8,6 +8,8 @@ import Mysle from './Files/Mysle.jsx'
 import Inspiracje from './Files/Inspiracje.jsx'
 import PoloczeniaKolorystyczne from './Files/PoloczeniaKolorystyczne.jsx'
 import Layout from './Components/Layout.jsx'
+import MojeUlubione from './Files/MojeUlubione.jsx'
+import InspiracjeUlubione from './Files/InspiracjeUlubione.jsx'
 
 const router = createBrowserRouter([
   {
@@ -33,6 +35,14 @@ const router = createBrowserRouter([
       {
         path: "/polaczenia_kolorystyczne",
         element: <PoloczeniaKolorystyczne/>
+      },
+      {
+        path: "/ulubione/moje_ulubione",
+        element: <MojeUlubione/>
+      },
+      {
+        path: "/ulubione/inspiracje_ulubione",
+        element: <InspiracjeUlubione/>
       }
     ]
   }
