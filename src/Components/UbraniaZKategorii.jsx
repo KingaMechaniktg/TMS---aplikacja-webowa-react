@@ -12,11 +12,11 @@ function UbraniaZKategorii({kategoria, wybraneUbrania, setWybraneUbrania}){
                 <div style={{height:"40vh", width: "fit-content", marginRight: "10px", flex: "0 0 200px" }}>
                     
                     <img src={u.url_zdjecia} alt={u.alt} style={{height: "30vh", maxWidth: "200px" }}/>
-                    <input type="button" style={{width: "100%"}} onClick={() => dodajUbranie(u)} value={wybraneUbrania.some(w => w.id === u.id) ? "dodane" : "Musiz dodać"} key={u.id}/>
+                    <input type="button" style={{maxWidth: "200px"}} onClick={() => dodajUbranie(u)} value={wybraneUbrania.some(w => w.id === u.id) ? "dodane" : "Musiz dodać"} key={u.id}/>
                 </div>
             ))}
         </div>
     </div>)
 }
-//reserved
+
 export default UbraniaZKategorii;
