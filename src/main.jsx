@@ -10,6 +10,7 @@ import PoloczeniaKolorystyczne from './Files/PoloczeniaKolorystyczne.jsx'
 import Layout from './Components/Layout.jsx'
 import MojeUlubione from './Files/MojeUlubione.jsx'
 import InspiracjeUlubione from './Files/InspiracjeUlubione.jsx'
+import PolaczUbrania from './Files/PolaczUbrania.jsx'
 
 const router = createBrowserRouter([
   {
@@ -35,6 +36,10 @@ const router = createBrowserRouter([
       {
         path: "/polaczenia_kolorystyczne",
         element: <PoloczeniaKolorystyczne/>
+      },
+      {
+        path: "/znajdz_polaczenie",
+        element: <PolaczUbrania/>
       },
       {
         path: "/ulubione/moje_ulubione",

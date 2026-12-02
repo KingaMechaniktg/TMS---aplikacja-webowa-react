@@ -9,21 +9,23 @@ function Inspiracje(){
         });
     },[])
     function dodajDoUlubionych(zdjecie) {
-        if (!uluInspiracje.some(element => element.id === zdjecie.id)) {
-            const nowaLista = [...uluInspiracje, zdjecie];
-            setUluInspiracje(nowaLista);
-            localStorage.setItem(
-                "ulubioneInspiracje",
-                JSON.stringify(nowaLista)
-            );
-        }
+        const nowaLista = uluInspiracje.some(u => u.id === zdjecie.id)
+            ? uluInspiracje.filter(u => u.id !== zdjecie.id)
+            : [...uluInspiracje, zdjecie];
+
+        setUluInspiracje(nowaLista);
+
+        localStorage.setItem(
+            "ulubioneInspiracje",
+            JSON.stringify(nowaLista)
+        );
     }
     return(<div style={{overflowY: "auto", height: "70vh", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "20px", padding: "20px", alignContent: "start"}}>
         {zdjecia.map(zdj =>(
-            <div  key={zdj.id} style={{height: "34vh", display: "flex", flexWrap: "wrap", flexDirection: "column", margin: "10px", padding: "10px", border: "2px solid navy", borderRadius: "10px", overflow: "hidden", flexWrap: "nowrap"}}>
+            <div  key={zdj.id} style={{height: "28vh", display: "flex", flexWrap: "wrap", flexDirection: "column", margin: "10px", padding: "10px", border: "2px solid navy", borderRadius: "10px", overflow: "hidden", flexWrap: "nowrap"}}>
                 <img src={zdj.urls.small}alt={zdj.alt_description} style={{maxHeight:"28vh", borderRadius: "10px", width: "100%", objectFit: "cover", borderRadius: "10px"}}/>
-                <button onClick={() => dodajDoUlubionych(zdj)} style={{height: "5vh", fontSize: "biger", marginTop: "1vh", borderRadius: "10px"}}>
-                    {uluInspiracje.some(element => element.id === zdj.id) ? "♥ Zapisano" : "♡ Dodaj do ulubionych"}
+                <button onClick={() => dodajDoUlubionych(zdj)} style={{height: "50px", width: "50px",  fontSize: "30px", borderRadius: "50%", marginTop: "-50px", marginRight: "10px", border:"1px solid black"}}>
+                    {uluInspiracje.some(element => element.id === zdj.id) ? "♥" : "♡"}
                 </button>
             </div>
         ))}
