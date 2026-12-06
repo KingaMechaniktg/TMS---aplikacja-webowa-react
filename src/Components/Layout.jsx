@@ -1,11 +1,14 @@
 import { Outlet } from "react-router";
 import Header from "./Header";
 import Footer from "./Footer";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Menu from "./Menu";
 
 function Layout(){
-    const [wybraneUbrania, setWybraneUbrania] = useState([])
+    const [wybraneUbrania, setWybraneUbrania] = useState(JSON.parse(localStorage.getItem("mysleSzafa")) || [])
+    useEffect(() => {
+        localStorage.setItem("mysleSzafa", JSON.stringify(wybraneUbrania))
+    }, [wybraneUbrania])
     return (<>
     <header style={{height: "13vh", width: "100%"}}><Header/></header>
     <nav style={{height: "7vh", width: "100%"}}><Menu/></nav>

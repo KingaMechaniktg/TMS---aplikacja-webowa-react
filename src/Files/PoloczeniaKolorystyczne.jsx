@@ -35,7 +35,7 @@ function PoloczeniaKolorystyczne(){
             <div style={{display: 'flex', gap: "20px", overflowX: "auto", justifyContent: "safe center"}}>
                 {rodzaj.paleta.map(kolor => (
                     <div key={kolor.hex.value} style={{textAlign: "center"}}>
-                        <div style={{backgroundColor: kolor.hex.value, height: "100px", width: "150px", borderRadius: "10px"}}/>
+                        <div style={{backgroundColor: kolor.hex.value, height: "100px", width: "150px", border: `4px solid ${kolorBazowy}`, borderRadius: "10px"}}/>
                         <p>{kolor.name.value}</p>
                         <p>{kolor.hex.value}</p>
                     </div>
