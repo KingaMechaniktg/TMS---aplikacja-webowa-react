@@ -11,11 +11,13 @@ import Layout from './Components/Layout.jsx'
 import MojeUlubione from './Files/MojeUlubione.jsx'
 import InspiracjeUlubione from './Files/InspiracjeUlubione.jsx'
 import PolaczUbrania from './Files/PolaczUbrania.jsx'
+import Error from './Files/Error.jsx'
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Layout/>,
+    errorElement: <Error />,
     children: [
     {
       index: true,
@@ -26,8 +28,12 @@ const router = createBrowserRouter([
         element: <Ulubione/>
       },
       {
-        path: "/mysle",
-        element: <Mysle/>
+          path: "/szafa/mysle",
+          element: <Mysle zrodlo="szafa" key="szafa"/>
+      },
+      {
+          path: "/znajdz_polaczenie/mysle",
+          element: <Mysle zrodlo="kolory" key="kolory"/>
       },
       {
         path: "/inspiracje",

@@ -30,7 +30,7 @@ function PoloczeniaKolorystyczne(){
     if(ladowanie){
         return <Loader />;
     }
-    return(<div style={{overflowY: "auto", height:"70vh"}}>
+    return(<div style={{overflowY: "auto", height:"77vh"}}>
         <h1>Połączenia kolorystyczne</h1>
         <span>Wybierz kolor:    </span>
         <input type="color" value={kolorBazowy} onChange={e => setKolorBazowy(e.target.value)} />

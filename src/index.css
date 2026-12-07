@@ -187,3 +187,80 @@ code {
         transform: rotate(360deg);
     }
 }
+.przycisk-menu {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1002;
+
+    width: 45px;
+    height: 45px;
+
+    background-color: white;
+    color: navy;
+    border: 2px solid navy;
+    border-radius: 8px;
+
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.tlo-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    background-color: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(5px);
+}
+
+.panel-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1001;
+
+    width: min(280px, 85vw);
+    box-sizing: border-box;
+    padding: 85px 20px 20px;
+
+    background-color: white;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+
+    animation: wysunMenu 0.25s ease-out;
+}
+
+.link-menu {
+    display: block;
+    padding: 12px;
+
+    color: navy;
+    background-color: white;
+    border: 2px solid navy;
+    border-radius: 8px;
+    text-decoration: none;
+
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.link-menu:hover,
+.link-menu.active {
+    background-color: navy;
+    color: white;
+}
+
+@keyframes wysunMenu {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}

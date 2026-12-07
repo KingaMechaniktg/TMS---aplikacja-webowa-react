@@ -26,7 +26,7 @@ function Inspiracje(){
     if(ladowanie){
         return <Loader />;
     }
-    return(<div style={{overflowY: "auto", height: "70vh", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "20px", padding: "20px", alignContent: "start"}}>
+    return(<div style={{overflowY: "auto", height: "75vh", marginBottom: "2vh", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "20px", padding: "20px", alignContent: "start"}}>
         {zdjecia.map(zdj =>(
             <div  key={zdj.id} style={{height: "28vh", display: "flex", flexWrap: "wrap", flexDirection: "column", margin: "10px", padding: "10px", border: "2px solid navy", borderRadius: "10px", overflow: "hidden", flexWrap: "nowrap"}}>
                 <img src={zdj.urls.small}alt={zdj.alt_description} style={{maxHeight:"28vh", borderRadius: "10px", width: "100%", objectFit: "cover", borderRadius: "10px"}}/>

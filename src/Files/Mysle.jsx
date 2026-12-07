@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useOutletContext } from "react-router";
 
-function Mysle(){
-    const {wybraneUbrania} = useOutletContext();
+function Mysle({zrodlo}){
+    const kontekst = useOutletContext();
+    const wybraneUbrania = zrodlo === "szafa" ? kontekst.wybraneUbrania : kontekst.wybraneUbraniaKolory;
     const [indexDol, setIndexDol] = useState(0)
     const [indexGora, setIndexGora] = useState(0)
     const [indexPrawo, setIndexPrawo] = useState(0)
@@ -31,8 +32,10 @@ function Mysle(){
 
     if((gora.length > 0  && dol.length > 0) || (gora.length > 0 && prawo.length > 0) || (prawo.length > 0 && dol.length > 0)){
     return (<div>
+            
             <h2 style={{width: "90%", marginRight: "-50px"}}>Dobierz końcową stylizację</h2>
             <button onClick={() => dodaj_moja_ulubiona_stylizacje()} style={{height: "50px", width:"50px", borderRadius: "50%", marginLeft:"-50px", marginTop: "-50px", fontSize: "30px", border:"2px solid black", float: "right"}}>{mojeUlubioneStylizacje.some(u => u.id === idStylizacji)? "♥": "♡"}</button>
+            <button style={{height: "50px", width:"fit-content", borderRadius: "10px",  marginTop: "-50px",  border:"2px solid black", float: "left"}}>Usuń wszystko</button>
             <div style={{display: "flex", flexDirection: "row"}}>
                     
                 {gora.length > 0 && (

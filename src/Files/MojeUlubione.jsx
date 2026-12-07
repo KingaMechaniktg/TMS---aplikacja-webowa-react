@@ -6,7 +6,7 @@ function MojeUlubione(){
     return(
         <div>
             <MenuUlubione/>
-            <div style={{overflowY: "auto", display: "flex", flexDirection:"row", flexWrap: "wrap", height: "60vh", paddingBottom: "20px", marginTop: "30px"}}>
+            <div style={{overflowY: "auto", display: "flex", flexDirection:"row", flexWrap: "wrap", height: "67vh", paddingBottom: "20px", marginTop: "30px"}}>
             {mojeUlubioneStylizacje.map(s => (
                 <div key={s.id} style={{marginTop: "10px",display: "flex", flexDirection: "row", height: "50vh", width: "fit-content", marginRight:"30px", border: "2px solid navy", borderRadius: "10px", padding: "10px", margin: "auto", marginBottom: "30px"}}>
                     <div style={{display: "flex", flexDirection: "column", height: "30vh"}}>
