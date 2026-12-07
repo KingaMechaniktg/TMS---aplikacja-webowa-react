@@ -1,24 +1,30 @@
 import { useEffect, useState } from "react";
+import Loader from "../Components/Loader";
 
 function Inspiracje(){
     const[zdjecia, setZdjecia] = useState([])
     const [uluInspiracje, setUluInspiracje] = useState(JSON.parse(localStorage.getItem('ulubioneInspiracje')) || [])
+    const [ladowanie, setLadowanie] = useState(true)
     useEffect(() => {
-        fetch("/api/unsplash/search/photos?query=outfit%20inspiration%20women%20classic%20europe&per_page=30&orientation=portrait").then(odpowiedz => odpowiedz.json()).then(dane => {
-            setZdjecia(dane.results)
-        });
+        setLadowanie(true)
+        fetch("/api/unsplash/search/photos?query=outfit%20inspiration%20women%20classic%20europe&per_page=30&orientation=portrait").then(odpowiedz => {
+            if (!odpowiedz.ok) {
+                throw new Error("Błąd API");
+            }
+            return odpowiedz.json();
+        })
+        .then(dane => {setZdjecia(dane.results);})
+        .catch(blad => console.error(blad))
+        .finally(() => setLadowanie(false));
+
     },[])
     function dodajDoUlubionych(zdjecie) {
-        const nowaLista = uluInspiracje.some(u => u.id === zdjecie.id)
-            ? uluInspiracje.filter(u => u.id !== zdjecie.id)
-            : [...uluInspiracje, zdjecie];
-
+        const nowaLista = uluInspiracje.some(u => u.id === zdjecie.id)? uluInspiracje.filter(u => u.id !== zdjecie.id): [...uluInspiracje, zdjecie];
         setUluInspiracje(nowaLista);
-
-        localStorage.setItem(
-            "ulubioneInspiracje",
-            JSON.stringify(nowaLista)
-        );
+        localStorage.setItem("ulubioneInspiracje",JSON.stringify(nowaLista));
+    }
+    if(ladowanie){
+        return <Loader />;
     }
     return(<div style={{overflowY: "auto", height: "70vh", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "20px", padding: "20px", alignContent: "start"}}>
         {zdjecia.map(zdj =>(

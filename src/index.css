@@ -161,3 +161,29 @@ code {
 @media (max-width: 450px){
 
 }
+
+.kontener-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50vh;
+}
+
+.loader {
+    width: 45px;
+    height: 45px;
+    border: 5px solid lightgray;
+    border-top: 5px solid navy;
+    border-radius: 50%;
+    animation: obrot 1s linear infinite;
+}
+
+@keyframes obrot {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
