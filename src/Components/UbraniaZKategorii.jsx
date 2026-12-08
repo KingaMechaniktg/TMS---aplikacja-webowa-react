@@ -1,12 +1,8 @@
-import ubrania from "../Files/ubrania";
+import { useOutletContext } from "react-router";
 import KartaUbrania from "./KartaUbrania";
 
-function UbraniaZKategorii({
-    kategoria,
-    wybraneUbrania,
-    setWybraneUbrania
-}){
-
+function UbraniaZKategorii({kategoria, wybraneUbrania, setWybraneUbrania}){
+    const { listaUbran: ubrania } = useOutletContext();
     const fragment_garderoby = ubrania.filter(
         u => u.kategoria === kategoria
     );

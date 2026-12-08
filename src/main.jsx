@@ -5,8 +5,8 @@ import { lazy } from "react";
 import Layout from "./Components/Layout.jsx";
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import Error from './Files/Error.jsx'
+const EdytujUbranie = lazy(() => import("./Files/EdytujUbranie.jsx"));
 const Szafa = lazy(() => import("./Files/Szafa.jsx"));
-const Ulubione = lazy(() => import("./Files/Ulubione.jsx"));
 const Mysle = lazy(() => import("./Files/Mysle.jsx"));
 const Inspiracje = lazy(() => import("./Files/Inspiracje.jsx"));
 const PoloczeniaKolorystyczne = lazy(() => import("./Files/PoloczeniaKolorystyczne.jsx"));
@@ -61,6 +61,10 @@ const router = createBrowserRouter([
       {
         path: "/ulubione/inspiracje_ulubione",
         element: <InspiracjeUlubione/>
+      },
+      {
+          path: "/szafa/edytuj/:id",
+          element: <EdytujUbranie/>
       }
     ]
   }

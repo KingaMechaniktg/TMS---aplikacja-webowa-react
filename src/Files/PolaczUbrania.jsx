@@ -1,10 +1,9 @@
 import { useState } from "react";
-import ubrania from "./ubrania";
 import { NavLink, useOutletContext } from "react-router";
 
 function PolaczUbrania(){
     const [wybranyKolor, setWybranyKolor] = useState("czarny")
-    const {wybraneUbraniaKolory, setWybraneUbraniaKolory} = useOutletContext();
+    const {wybraneUbraniaKolory, setWybraneUbraniaKolory, listaUbran: ubrania} = useOutletContext();
     
     const polaczenia = {
         "beżowy": ["brązowy", "granatowy", "bordowy"],
