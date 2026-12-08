@@ -3,7 +3,9 @@ import { useOutletContext } from "react-router";
 
 function Mysle({zrodlo}){
     const kontekst = useOutletContext();
+    const { mojeUlubioneStylizacje, setMojeUlubioneStylizacje} = kontekst;
     const wybraneUbrania = zrodlo === "szafa" ? kontekst.wybraneUbrania : kontekst.wybraneUbraniaKolory;
+    const setWybraneUbrania = zrodlo === "szafa" ? kontekst.setWybraneUbrania : kontekst.setWybraneUbraniaKolory;
     const [indexDol, setIndexDol] = useState(0)
     const [indexGora, setIndexGora] = useState(0)
     const [indexPrawo, setIndexPrawo] = useState(0)
@@ -17,11 +19,15 @@ function Mysle({zrodlo}){
         dol: dol[indexDol] || null,
         prawo: prawo[indexPrawo] || null
     };
-    const [mojeUlubioneStylizacje, setMojeUlubioneStylizacje] = useState(JSON.parse(localStorage.getItem('mojeUlubioneStylizacje')) || [])
     function dodaj_moja_ulubiona_stylizacje() {
         const nowaLista = mojeUlubioneStylizacje.some(u => u.id === idStylizacji)? mojeUlubioneStylizacje.filter(u => u.id !== idStylizacji): [...mojeUlubioneStylizacje, aktualnaStylizacja];
         setMojeUlubioneStylizacje(nowaLista);
-        localStorage.setItem("mojeUlubioneStylizacje",JSON.stringify(nowaLista));
+    }
+    function wyczyscUbrania(){
+        setWybraneUbrania([]);
+        setIndexGora(0);
+        setIndexDol(0);
+        setIndexPrawo(0);
     }
     function wczensniej(setIndex, dlugosc){
         setIndex(index => (index + dlugosc - 1) % dlugosc);
@@ -35,7 +41,7 @@ function Mysle({zrodlo}){
             
             <h2 style={{width: "90%", marginRight: "-50px"}}>Dobierz końcową stylizację</h2>
             <button onClick={() => dodaj_moja_ulubiona_stylizacje()} style={{height: "50px", width:"50px", borderRadius: "50%", marginLeft:"-50px", marginTop: "-50px", fontSize: "30px", border:"2px solid black", float: "right"}}>{mojeUlubioneStylizacje.some(u => u.id === idStylizacji)? "♥": "♡"}</button>
-            <button style={{height: "50px", width:"fit-content", borderRadius: "10px",  marginTop: "-50px",  border:"2px solid black", float: "left"}}>Usuń wszystko</button>
+            <button onClick={() => wyczyscUbrania()} style={{height: "50px", width:"fit-content", borderRadius: "10px",  marginTop: "-50px",  border:"2px solid black", float: "left"}}>Usuń wszystko</button>
             <div style={{display: "flex", flexDirection: "row"}}>
                     
                 {gora.length > 0 && (
