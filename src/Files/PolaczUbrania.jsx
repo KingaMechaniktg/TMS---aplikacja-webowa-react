@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { NavLink, useOutletContext } from "react-router";
+import KartaUbrania from "../Components/KartaUbrania";
 
 function PolaczUbrania(){
     const [wybranyKolor, setWybranyKolor] = useState("czarny")
@@ -27,42 +28,53 @@ function PolaczUbrania(){
         "granatowy": "#233451",
         "biały": "#FFFFFF"
     };
-    function dodajUbranie(ubranie){
-        setWybraneUbraniaKolory(obecne =>
-            obecne.some(u => u.id === ubranie.id)
-                ? obecne.filter(u => u.id !== ubranie.id)
-                : [...obecne, ubranie]
-        );
-    }
     const pasujaceUbrania = ubrania.filter(u =>
         u.kolor === wybranyKolor ||
         polaczenia[wybranyKolor].includes(u.kolor)
     );
-    const grupy = ["gora", "dol", "prawo"];
-    return(<div >
-        <div style={{display: "flex", alignItems: "center", flexWrap: "nowrap", gap: "10px", margin: "10px 0", width: "100%", boxSizing: "border-box"}}>        
-        <div style={{display: "flex", flex: 1, justifyContent: "center", alignItems: "center", gap: "10px", flexWrap: "wrap"}}>
-        {Object.keys(kodyKolorow).map(kolor => (
-            <button style={{borderRadius: "50%",  width: "50px", border: wybranyKolor === kolor ? "3px solid black" : "1px solid gray", height: "50px", backgroundColor: kodyKolorow[kolor]}} key={kolor} onClick={() => setWybranyKolor(kolor)}></button>
-        ))}
-        </div>
-        <NavLink to="/znajdz_polaczenie/mysle" style={({isActive}) => ({color: isActive ? "white" : "navy", backgroundColor: isActive ? "navy" : "white", flexShrink:"0", whiteSpace:"nowrap", border: "2px solid navy", padding: '5px', borderRadius: "5px", textDecoration: 'none', marginRight:"20px"})}>Ułóż stylizację</NavLink>
-        </div>
-        <div style={{height: "67vh", overflowY: "auto"}}>
-    {grupy.map(grupa => (
-        <div key={grupa} style={{height: "29vh", display: "flex", overflowX: "auto"}}>
-            {pasujaceUbrania.filter(u => u.wyswietlanie === grupa).map(ubranie => ( 
-                <div key={ubranie.id} style={{position: "relative", gap:"10px",  flexShrink: 0, marginRight: "10px", gap: "20px"}}>
-                <img src={ubranie.url_zdjecia} alt={ubranie.alt} style={{height: "25vh", marginBottom:"-20px", marginRight: '-60px', border: "2px solid black", borderRadius: "10px"}}/>
+        const grupy = [
+        { pozycja: "gora", nazwa: "Góra" },
+        { pozycja: "dol", nazwa: "Dół" },
+        { pozycja: "prawo", nazwa: "Odzież dodatkowa" }
+    ];
 
-                <button onClick={() => dodajUbranie(ubranie)} style={{ width: "50px",height: "50px", border: "2px solid black", borderRadius: "50%",fontSize: "30px"}}> 
-                    {wybraneUbraniaKolory.some(u => u.id === ubranie.id) ? "♥" : "♡"}
-                </button>
-            </div>))}
+    return (
+        <div className="polacz-ubrania">
+            <div className="panel-polaczen">
+                <div className="wybor-kolorow">
+                    {Object.keys(kodyKolorow).map(kolor => (
+                        <button key={kolor} className={`kolko-koloru ${wybranyKolor === kolor ? "wybrany" : "" }`} style={{backgroundColor: kodyKolorow[kolor]}} onClick={() => setWybranyKolor(kolor)} title={kolor} aria-label={kolor} aria-pressed={wybranyKolor === kolor}/>
+                    ))}
+                </div>
+                <NavLink to="/znajdz_polaczenie/mysle" className="przycisk-polaczen">Ułóż stylizację</NavLink>
+            </div>
+
+            <p className="informacja-o-kolorze">Wybrany kolor: <strong>{wybranyKolor}</strong></p>
+            
+            <div className="lista-polaczen">
+                {grupy.map(grupa => {
+                    const ubraniaGrupy = pasujaceUbrania.filter(u => u.wyswietlanie === grupa.pozycja);
+
+                    return (
+                        <div key={grupa.pozycja} className="kategoria-ubran">
+
+                            <div className="naglowek-kategorii">
+                                <h2>{grupa.nazwa}</h2>
+                                <span>{ubraniaGrupy.length} szt.</span>
+                            </div>
+
+                            {ubraniaGrupy.length > 0 ? (
+                                <div className="ubrania-kategorii">
+                                    {ubraniaGrupy.map(ubranie => (
+                                        <KartaUbrania key={ubranie.id} ubranie={ubranie} wybraneUbrania={wybraneUbraniaKolory} setWybraneUbrania={setWybraneUbraniaKolory}/>
+                                    ))}
+                                </div>) : (<p>Brak pasujących ubrań.</p>)}
+                        </div>
+                    )})}
+            </div>
+
         </div>
-    ))}
-</div>
-        
-    </div>)
+    )
 }
-export default PolaczUbrania
+
+export default PolaczUbrania;

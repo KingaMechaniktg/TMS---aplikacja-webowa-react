@@ -50,33 +50,39 @@ function Inspiracje(){
         const nowaLista = uluInspiracje.some(u => u.id === zdjecie.id)? uluInspiracje.filter(u => u.id !== zdjecie.id): [...uluInspiracje, zdjecie];
         setUluInspiracje(nowaLista);
     }
+
+    
     if(ladowanie){
-        return <Loader />;
+        return <Loader/>;
     }
-    if (blad) {
+
+    if(blad){
         return (
-            <div style={{textAlign: "center", padding: "30px"}}>
+            <div className="blad-inspiracji">
                 <h2>Nie udało się pobrać danych</h2>
                 <p>{blad}</p>
-                <button onClick={() => setPonowienie(p => p + 1)} style={({isActive}) => ({color: isActive ? "white" : "navy", backgroundColor: isActive ? "navy" : "white",  border: "2px solid navy", padding: '5px', borderRadius: "5px", textDecoration: 'none', margin: "3px"})}>
-                    Spróbuj ponownie
-                </button>
+
+                <button className="ponow-inspiracje" onClick={() => setPonowienie(p => p + 1)} > Spróbuj ponownie </button>
             </div>
         );
     }
-    if (zdjecia.length === 0) {
-        return <h2>Nie znaleziono inspiracji.</h2>;
+
+    if(zdjecia.length === 0){
+        return <h2>Nie znaleziono inspiracji</h2>
     }
-    return(<div style={{overflowY: "auto", height: "75vh", marginBottom: "2vh", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "20px", padding: "20px", alignContent: "start"}}>
-        {zdjecia.map(zdj =>(
-            <div  key={zdj.id} style={{height: "32vh", display: "flex", flexWrap: "wrap", flexDirection: "column", margin: "10px", padding: "13px", border: "2px solid navy", borderRadius: "10px", overflow: "hidden", flexWrap: "nowrap"}}>
-                <img src={zdj.urls.small}alt={zdj.alt_description} style={{maxHeight:"28vh", borderRadius: "10px", width: "100%", objectFit: "cover", borderRadius: "10px"}}/>
-                <button onClick={() => dodajDoUlubionych(zdj)} style={{height: "50px", width: "50px",  fontSize: "30px", borderRadius: "50%", marginTop: "-50px", marginRight: "10px", border:"1px solid black"}}>
-                    {uluInspiracje.some(element => element.id === zdj.id) ? "♥" : "♡"}
-                </button>
+
+    return (
+        <div className="inspiracje">
+            <div className="lista-inspiracji">
+                {zdjecia.map(zdj => (
+                    <div key={zdj.id} className="karta-inspiracji">
+                        <img src={zdj.urls.small}alt={zdj.alt_description}/>
+                        <button className="serce-inspiracji" onClick={() => dodajDoUlubionych(zdj)} aria-label="Zmień status ulubionej inspiracji" >{uluInspiracje.some(element => element.id === zdj.id) ? "♥" : "♡"}</button>
+                    </div>
+                ))}
             </div>
-        ))}
-        
-    </div>)
+        </div>
+    )
 }
+
 export default Inspiracje;

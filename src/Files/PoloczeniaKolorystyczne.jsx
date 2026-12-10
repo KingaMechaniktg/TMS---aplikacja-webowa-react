@@ -27,30 +27,43 @@ function PoloczeniaKolorystyczne(){
             console.log("Błąd:", error);
         }).finally(() => setLadowanie(false));
     }, [kolorBazowy]);
+
     if(ladowanie){
         return <Loader />;
     }
-    return(<div style={{overflowY: "auto", height:"77vh"}}>
-        <h1>Połączenia kolorystyczne</h1>
-        <span>Wybierz kolor:    </span>
-        <input type="color" value={kolorBazowy} onChange={e => setKolorBazowy(e.target.value)} />
-        <span>  {kolorBazowy}</span>
-        {kolory.map(rodzaj => (
-        <div key={rodzaj.nazwa} style={{marginBottom: "20px", overflowX: "auto"}}>
-            <h2>{rodzaj.nazwa}</h2>
-            <div style={{display: 'flex', gap: "20px", overflowX: "auto", justifyContent: "safe center"}}>
-                {rodzaj.paleta.map(kolor => (
-                    <div key={kolor.hex.value} style={{textAlign: "center"}}>
-                        <div style={{backgroundColor: kolor.hex.value, height: "100px", width: "150px", border: `4px solid ${kolorBazowy}`, borderRadius: "10px"}}/>
-                        <p>{kolor.name.value}</p>
-                        <p>{kolor.hex.value}</p>
-                    </div>
-            ))}
+
+    return (
+        <div className="polaczenia-kolorystyczne">
+            <h2>Połączenia kolorystyczne</h2>
+
+            <div className="wybor-koloru-bazowego">
+                <label htmlFor="kolor-bazowy">Wybierz kolor:</label>
+                <input id="kolor-bazowy" type="color" value={kolorBazowy} onChange={e => setKolorBazowy(e.target.value)} />
+                <span>{kolorBazowy.toUpperCase()}</span>
+            </div>
+
+            {ladowanie ? ( <Loader/>) : (
+                <div className="lista-palet">
+                    {kolory.map(rodzaj => (
+                        <div key={rodzaj.nazwa} className="rodzaj-palety">
+                            <h2>{rodzaj.nazwa}</h2>
+
+                            <div className="paleta">
+                                {rodzaj.paleta.map(kolor => (
+                                    <div key={kolor.hex.value} className="element-palety" >
+                                        <div className="probka-koloru" style={{backgroundColor: kolor.hex.value, borderColor: kolorBazowy}}></div>
+                                        <p>{kolor.name.value}</p>
+                                        <span>{kolor.hex.value}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
 
         </div>
-
-    </div>
-        ))}
-    </div>)
+    )
 }
+
 export default PoloczeniaKolorystyczne;

@@ -14,32 +14,13 @@ function Menu(){
 
     return (
         <div>
-            <button
-                className="przycisk-menu"
-                onClick={() => setMenuOtwarte(otwarte => !otwarte)}
-                aria-label={menuOtwarte ? "Zamknij menu" : "Otwórz menu"}
-                aria-expanded={menuOtwarte}
-            >
-                {menuOtwarte ? "✕" : "☰"}
-            </button>
-
+            <button className="przycisk-menu" onClick={() => setMenuOtwarte(otwarte => !otwarte)} aria-label={menuOtwarte ? "Zamknij menu" : "Otwórz menu"} aria-expanded={menuOtwarte}type="button">{menuOtwarte ? "✕" : "☰"}</button>
             {menuOtwarte && (
                 <>
-                    <div
-                        className="tlo-menu"
-                        onClick={() => setMenuOtwarte(false)}
-                    />
-
+                    <div className="tlo-menu" onClick={() => setMenuOtwarte(false)}/>
                     <div className="panel-menu">
                         {podstrony.map(podstrona => (
-                            <NavLink
-                                key={podstrona.sciezka}
-                                to={podstrona.sciezka}
-                                className="link-menu"
-                                onClick={() => setMenuOtwarte(false)}
-                            >
-                                {podstrona.nazwa}
-                            </NavLink>
+                            <NavLink key={podstrona.sciezka} to={podstrona.sciezka} className="link-menu" onClick={() => setMenuOtwarte(false)} end={podstrona.sciezka === "/"} > {podstrona.nazwa} </NavLink>
                         ))}
                     </div>
                 </>
