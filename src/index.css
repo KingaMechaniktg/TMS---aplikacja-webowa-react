@@ -1226,7 +1226,7 @@ button {
 }
 
 .lista-palet {
-    height: calc(100dvh - 250px);
+    height: calc(100dvh - 280px);
     overflow-y: auto;
     padding: 5px 10px;
 }
@@ -1399,5 +1399,64 @@ button {
 
     .przycisk-bledu {
         font-size: 13px;
+    }
+}
+
+@media (min-width: 601px) {
+
+    #root:has(.szafa, .mysle, .filtrowanie-szafy, .polacz-ubrania) {
+        height: 100dvh;
+    }
+
+    .glowna-tresc:has(.szafa, .mysle, .filtrowanie-szafy, .polacz-ubrania) {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .szafa,
+    .mysle,
+    .filtrowanie-szafy,
+    .polacz-ubrania {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .kategorie-szafy,
+    .wyniki-szafy,
+    .lista-polaczen {
+        flex: 1;
+        min-height: 0;
+        height: auto;
+        max-height: none;
+        overflow-y: auto;
+    }
+
+    .tworzona-stylizacja {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .grupa-stylizacji {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .zdjecie-stylizacji {
+        flex: 1;
+        height: auto;
+        min-height: 0;
+    }
+
+    .przyciski-szafy,
+    .przyciski-mysle,
+    .filtry-szafy,
+    .podsumowanie-filtrowania,
+    .panel-polaczen,
+    .informacja-o-kolorze {
+        flex-shrink: 0;
     }
 }

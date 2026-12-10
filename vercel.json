@@ -1,0 +1,12 @@
+{
+    "rewrites": [
+        {
+            "source": "/api/unsplash/search/photos",
+            "destination": "/api/unsplash"
+        },
+        {
+            "source": "/((?!api/|assets/|images/).*)",
+            "destination": "/index.html"
+        }
+    ]
+}
