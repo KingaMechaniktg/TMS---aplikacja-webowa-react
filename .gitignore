@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Storybook
+storybook-static/
+
+# Environment variables
+.env
+.env.*
+!.env.example
